@@ -1,0 +1,68 @@
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    private static final String FILE = "students.dat";
+    public static void main(String[] args) {
+        List<Student> students = new ArrayList<>();
+        students.add(new Student("Анна", 18, 4));
+        students.add(new Student("Виктория", 19, 4));
+        students.add(new Student("Глеб", 17, 4));
+        students.add(new Student("Петр", 18, 5));
+        students.add(new Student("Анна", 19, 4));
+        students.add(new Student("Денис", 20, 4));
+        students.add(new Student("Александр", 19, 3));
+        students.add(new Student("Анастасия", 18, 4));
+        students.add(new Student("Екатерина", 18, 4));
+        students.add(new Student("Анатолий", 19, 4));
+        Students(students);
+        List<Student> readStudents = readStudents();
+        System.out.println("Прочитанные студенты:");
+        for (int i = 0; i < readStudents.size(); i++) {
+            System.out.println((i+1) + ". " + readStudents.get(i));
+        }
+    }
+    static void Students(List<Student> students) {
+        try (DataOutputStream dos = new DataOutputStream(new FileOutputStream(FILE))) {
+            dos.writeInt(students.size());
+            for (Student s : students) {
+                dos.writeUTF(s.name);
+                dos.writeInt(s.age);
+                dos.writeInt(s.est);
+            }
+            System.out.println("Записано " + students.size() + " студентов");
+        } catch (IOException e) {
+            System.out.println("Ошибка записи: " + e);
+        }
+    }
+    static List<Student> readStudents() {
+        List<Student> students = new ArrayList<>();
+        try (DataInputStream dis = new DataInputStream(new FileInputStream(FILE))) {
+            int t = dis.readInt();
+            for (int i = 0; i < t; i++) {
+                String name = dis.readUTF();
+                int age = dis.readInt();
+                int est = dis.readInt();
+                students.add(new Student(name, age, est));
+            }
+            System.out.println("Прочитано " + students.size() + " студентов");
+        } catch (IOException e) {
+            System.out.println("Ошибка чтения: " + e);
+        }
+        return students;
+    }
+}
+class Student {
+    String name;
+    int age;
+    int est;
+    Student(String name, int age, int est) {
+        this.name = name;
+        this.age = age;
+        this.est = est;
+    }
+    public String toString() {
+        return name + " " + age + " лет, оценка: " + est;
+    }
+}
