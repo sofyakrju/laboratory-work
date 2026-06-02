@@ -1,0 +1,49 @@
+public class Main {
+    public static void main(String[] args) {
+        Queens queens = new Queens();
+        queens.solve();
+    }
+}
+
+class Queens {
+    private int[] queens = new int[8];
+    private int dec = 0;
+
+    void solve() {
+        NQueen(0);
+        System.out.println("Всего решений: " + dec);
+    }
+    void NQueen(int row) {
+        if (row == 8) {
+            dec++;
+            print();
+            return;
+        }
+        for (int col = 0; col < 8; col++) {
+            if (t(row, col)) {
+                queens[row] = col;
+                NQueen(row + 1);
+            }
+        }
+    }
+    boolean t(int row, int col) {
+        for (int Row = 0; Row < row; Row++) {
+            int Col = queens[Row];
+            if (Col == col ||
+                    Math.abs(row - Row) == Math.abs(col - Col)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    void print() {
+        System.out.println("Решение " + dec);
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                System.out.print(queens[row] == col ? " Q " : " . ");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+}
