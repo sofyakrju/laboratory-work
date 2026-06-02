@@ -1,0 +1,64 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        LinkedList list = new LinkedList();
+        while (true) {
+            System.out.println("Выберите действие:");
+            System.out.println("1 - Добавить число в начало");
+            System.out.println("2 - Закончить");
+            System.out.print("Ваш выбор: ");
+            int c = in.nextInt();
+            if (c == 1) {
+                System.out.print("Введите число: ");
+                int n = in.nextInt();
+                list.add(n);
+                System.out.print("Список: ");
+                list.print();
+                System.out.println(" ");
+            }
+            else if (c == 2) {
+                System.out.print("Список: ");
+                list.print();
+                break;
+            }
+        }
+        in.close();
+    }
+}
+class Node {
+    int d;
+    Node next;
+
+    Node(int data) {
+        this.d = data;
+        this.next = null;
+    }
+}
+class LinkedList {
+    private Node head;
+    LinkedList() {
+        head = null;
+    }
+    void add(int value) {
+        Node newNode = new Node(value);
+        newNode.next = head;
+        head = newNode;
+    }
+    void print() {
+        if (head == null) {
+            System.out.println("Список пуст");
+            return;
+        }
+        Node c = head;
+        while (c != null) {
+            System.out.print(c.d);
+            if (c.next != null) {
+                System.out.print("  ");
+            }
+            c = c.next;
+        }
+        System.out.println();
+    }
+}
