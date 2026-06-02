@@ -1,0 +1,43 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args){
+        Scanner in = new Scanner(System.in);
+        System.out.print("a = ");
+        double a = in.nextDouble();
+        System.out.print("b = ");
+        double b = in.nextDouble();
+        System.out.print("c = ");
+        double c = in.nextDouble();
+        sq(a, b, c);
+    in.close();
+    }
+    public static void sq(double a, double b, double c) {
+        double D = b * b - 4 * a * c;
+        if (D < 0){
+            System.out.println("Корней нет");
+        }
+        double sqrtD = Math.sqrt(D);
+        if (D == 0){
+            double x = (-b)/(2*a);
+            System.out.println("Корень уравнения: x = " + x);
+        }
+        if (D > 0){
+            double x1 = (-b - sqrtD)/(2*a);
+            double x2 = (-b + sqrtD)/(2*a);
+            System.out.println("Корни уравнения: x1 = " + x1 + ", x2 = " + x2);
+            Vieta(a, b, c, x1, x2);
+        }
+    }
+    public static void Vieta(double a, double b, double c, double x1, double x2){
+        System.out.println("Проверка по теореме Виета:");
+        double p = x1 + x2;
+        double i = x1 * x2;
+        if (p == -b/a){
+            System.out.println("x1 + x2 = " + p);
+        }
+        if (i == c/a){
+            System.out.println("x1 * x2 = " + i);
+        }
+    }
+}
